@@ -1,0 +1,169 @@
+@import "tailwindcss";
+
+:root {
+  --bg-papel-antiguo: #eee1c5;
+  --bg-pergamino: #fbf4e4;
+  --rojo-oscuro: #6e1118;
+  --rojo-oscuro-hover: #510b11;
+  --verde-pino: #123b2b;
+  --verde-pino-oscuro: #0c291e;
+  --dorado: #b88a30;
+  --dorado-brillo: #cfa246;
+  --dorado-texto: #7a5612;
+  --borde-antiguo: #cbb382;
+  --tinta: #241710;
+  --tinta-suave: #4f3d2f;
+}
+
+@layer base {
+  body {
+    background-color: var(--bg-papel-antiguo);
+    color: var(--tinta);
+    font-family: var(--font-sans), system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.font-serif-festiva {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
+
+.font-manuscrita {
+  font-family: var(--font-manuscrita), "Segoe Script", "Comic Sans MS", cursive;
+}
+
+.font-firma {
+  font-family: var(--font-firma), "Brush Script MT", cursive;
+}
+
+/* Fondo con apariencia de papel de carta antiguo / pergamino envejecido */
+.fondo-papel-antiguo {
+  background-color: #eee1c5;
+  background-image:
+    /* Viñeta cálida en los bordes como papel envejecido */
+    radial-gradient(ellipse at center, transparent 48%, rgba(110, 74, 34, 0.22) 100%),
+    /* Manchas muy suaves de tono té / sepia */
+    radial-gradient(circle at 14% 18%, rgba(184, 138, 48, 0.14), transparent 36%),
+    radial-gradient(circle at 86% 14%, rgba(110, 17, 24, 0.08), transparent 34%),
+    radial-gradient(circle at 80% 86%, rgba(18, 59, 43, 0.09), transparent 38%),
+    radial-gradient(circle at 18% 84%, rgba(138, 95, 42, 0.13), transparent 40%),
+    /* Sutil textura de papel verjurado horizontal */
+    repeating-linear-gradient(
+      0deg,
+      rgba(92, 62, 28, 0.03) 0px,
+      rgba(92, 62, 28, 0.03) 1px,
+      transparent 1px,
+      transparent 5px
+    ),
+    /* Fibras verticales muy finas */
+    repeating-linear-gradient(
+      90deg,
+      rgba(92, 62, 28, 0.018) 0px,
+      rgba(92, 62, 28, 0.018) 1px,
+      transparent 1px,
+      transparent 11px
+    );
+}
+
+/* Superficie de hoja de papel antiguo para paneles y postal */
+.superficie-pergamino {
+  background: linear-gradient(180deg, #fcf6e8 0%, #f7ecd4 100%);
+  box-shadow:
+    inset 0 0 28px rgba(138, 96, 38, 0.11),
+    0 10px 26px -8px rgba(45, 28, 14, 0.18);
+}
+
+/* Borde clásico de correo aéreo en rojo oscuro, verde pino y dorado */
+.borde-postal {
+  background: repeating-linear-gradient(
+    -45deg,
+    #6e1118 0px,
+    #6e1118 11px,
+    #fbf4e4 11px,
+    #fbf4e4 16px,
+    #b88a30 16px,
+    #b88a30 20px,
+    #fbf4e4 20px,
+    #fbf4e4 25px,
+    #123b2b 25px,
+    #123b2b 36px,
+    #fbf4e4 36px,
+    #fbf4e4 41px
+  );
+}
+
+/* Borde tipo sello postal perforado alrededor de la postal de Santa */
+.borde-sello-postal {
+  position: relative;
+  padding: 14px;
+  background:
+    radial-gradient(circle, #f8efd9 5px, transparent 5.5px) -7px -7px / 18px 18px repeat-x,
+    radial-gradient(circle, #f8efd9 5px, transparent 5.5px) -7px calc(100% + 7px) / 18px 18px repeat-x,
+    radial-gradient(circle, #f8efd9 5px, transparent 5.5px) -7px -7px / 18px 18px repeat-y,
+    radial-gradient(circle, #f8efd9 5px, transparent 5.5px) calc(100% + 7px) -7px / 18px 18px repeat-y,
+    repeating-linear-gradient(
+      -45deg,
+      #6e1118 0px,
+      #6e1118 10px,
+      #fbf4e4 10px,
+      #fbf4e4 15px,
+      #b88a30 15px,
+      #b88a30 19px,
+      #fbf4e4 19px,
+      #fbf4e4 24px,
+      #123b2b 24px,
+      #123b2b 34px,
+      #fbf4e4 34px,
+      #fbf4e4 39px
+    );
+  filter: drop-shadow(0 8px 16px rgba(45, 28, 14, 0.16));
+}
+
+/* Renglones sutiles de carta manuscrita */
+.papel-renglones {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 31px,
+    rgba(138, 96, 38, 0.14) 31px,
+    rgba(138, 96, 38, 0.14) 32px
+  );
+}
+
+/* Estampilla perforada mini dentro de la postal */
+.estampilla-perforada {
+  position: relative;
+  border: 2px dashed #e3be68;
+  box-shadow: 0 0 0 3px #6e1118, 0 3px 8px rgba(36, 23, 16, 0.22);
+}
+
+/* Animación sutil de nieve en el fondo (solo GPU transform, sin afectar legibilidad) */
+@keyframes caer-nieve {
+  0% {
+    transform: translate3d(0, -10vh, 0);
+  }
+  50% {
+    transform: translate3d(var(--nieve-drift, 16px), 50vh, 0);
+  }
+  100% {
+    transform: translate3d(0, 110vh, 0);
+  }
+}
+
+.copo-nieve {
+  position: absolute;
+  top: -12px;
+  border-radius: 9999px;
+  background-color: rgba(255, 252, 245, 0.9);
+  box-shadow: 0 0 4px rgba(138, 96, 38, 0.22);
+  will-change: transform;
+  animation-name: caer-nieve;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nieve-contenedor {
+    display: none;
+  }
+}
